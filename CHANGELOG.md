@@ -1,9 +1,10 @@
 # UI Themes for Pi Roam
 
-## [0.3.2] · Unreleased
+## [0.3.2] · 2026-12-22
 
 - Add a palette card icon to the account menu and command search. The plugin manager uses Pi’s Layers icon.
-- Document installation, updates and removal in English and Simplified Chinese.
+- Document installation, updates and removal in English and Simplified Chinese. Localize the Chinese heading and cover to match the name in Pi.
+- Keep Pi’s localized title above the embedded guide without repeating the English name in the guide and changelog.
 - Pin development dependencies and check the manifest, localization, preferences and installation in CI.
 - Retain the 0.3.1 type scale, plugin ID and stored preferences.
 

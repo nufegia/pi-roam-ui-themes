@@ -14,9 +14,16 @@ Three palettes for Pi Roam, each with a light and dark mode. Adjust the spacing,
 
 Sign in as a **Pi owner**. Open the command menu, search for **Plugins**, then choose **Add plugin**. Tested with Pi Roam 1.10.0 and 1.11.0.
 
-1. Enter this repository’s HTTPS clone URL in **Source**. For a local copy, extract the archive on the machine running Pi and enter the path to the folder containing `plugin.json`, such as `~/Themes/pi-roam-ui-themes`. Keep that folder in place.
+1. Paste this URL into **Source** to install version 0.3.2.
+
+   ```text
+   https://github.com/nufegia/pi-roam-ui-themes.git@v0.3.2
+   ```
+
 2. Choose **Look up**. Check the source, version, plugin name and access notice before choosing **Install**.
 3. Open your account → **UI themes**. Choose a palette or search for **Customize UI themes** in the command menu.
+
+To follow repository updates, omit `@v0.3.2`. For a local installation, [download the ZIP](https://github.com/nufegia/pi-roam-ui-themes/releases/download/v0.3.2/pi-roam-ui-themes-0.3.2.zip) and extract it on the machine running Pi. Enter the path to the folder containing `plugin.json`, such as `~/Themes/pi-roam-ui-themes`. Keep the folder in place.
 
 <details>
 <summary>Watch the local installation and palette change · 20 seconds</summary>
@@ -53,7 +60,7 @@ The account menu, panel, command and plugin title follow Pi’s language. Availa
 
 | Goal | Steps |
 | --- | --- |
-| Update from Git | In **Plugins**, choose **Check now**. Open this plugin and review the available update under **Source**. Append `@` and a tag or full commit hash to the clone URL to pin a revision. |
+| Update from Git | If you follow the repository, choose **Plugins** → **Check now** and review the update under **Source**. For a pinned version, remove the old source and install the new version’s URL. |
 | Update a local copy | Replace the files in the same folder and restart that Pi. If the dependency list changed, Pi may still show “Needs install” after **Apply**. |
 | Disable for everyone | Turn off the switch in **Plugins**. Pi shows the English title while the translation code is disabled. |
 | Remove | Open the plugin in **Plugins** → **Source** → **Remove**. Confirm removal. Pi keeps the stored preferences. You can then delete a local copy. |

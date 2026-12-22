@@ -305,3 +305,15 @@
 :root[data-refined] [data-home-back] [data-act-panel] :is([data-home-add-provider], [data-home-defaults-row]) {
 	border-radius: 0.625rem;
 }
+
+/* Pi supplies the localized name above our two English Markdown files. The
+   source ID varies by installation, so identify this page by its guide link. */
+:root
+	[data-chrome-plugin-view]:has(
+		> [data-chrome-plugin-text="readme"] a[href="https://github.com/nufegia/pi-roam-ui-themes#readme"]
+	)
+	> :is([data-chrome-plugin-text="readme"], [data-chrome-plugin-text="changelog"])
+	> [data-text-context="prose"]
+	> h1:first-child {
+	display: none;
+}

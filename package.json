@@ -36,5 +36,13 @@
 		"docs/assets/",
 		"CONTRIBUTING.md",
 		".github/README.md"
-	]
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nufegia/pi-roam-ui-themes.git"
+	},
+	"homepage": "https://github.com/nufegia/pi-roam-ui-themes#readme",
+	"bugs": {
+		"url": "https://github.com/nufegia/pi-roam-ui-themes/issues"
+	}
 }

@@ -58,6 +58,7 @@ test("the manager localizes only the title and falls back to the English descrip
 		assert.deepEqual(entry.plugins, { [refined.name]: { title: translation?.messages.pluginTitle } });
 	}
 	const chinese = messages.translations.find(({ locale }) => locale === "zh-Hans")!.messages;
+	assert.equal(chinese.pluginTitle, "Pi Roam 界面主题");
 	assert.equal(chinese.title, "界面主题");
 	assert.equal(chinese.open, "调整界面主题");
 });
@@ -95,4 +96,30 @@ test("all guides link to files in the repository", () => {
 
 test("the in-app guide works without HTML or embedded images", () => {
 	assert.doesNotMatch(read("README.md"), /<\/?[a-z][^>]*>|!\[|\*\*/i);
+});
+
+test("each illustrated guide uses its own title, cover and current installation link", () => {
+	const guides = [
+		["en", ".github/README.md", "../docs/assets/cover.jpg"],
+		["zh-Hans", "README.zh-CN.md", "docs/assets/zh-CN/cover.jpg"],
+	] as const;
+	for (const [locale, file, cover] of guides) {
+		const title = messages.translations.find((entry) => entry.locale === locale)!.messages.pluginTitle;
+		const guide = read(file);
+		assert.equal(guide.split("\n")[0], `# ${title}`);
+		assert.ok(guide.includes(`](${cover})`));
+		assert.ok(guide.includes(`${pkg.repository.url.slice(4)}@v${pkg.version}`));
+		assert.ok(guide.includes(`/releases/download/v${pkg.version}/${pkg.name}-${pkg.version}.zip`));
+	}
+});
+
+test("Pi keeps its localized heading above this plugin’s own Markdown", () => {
+	const guide = read("README.md");
+	assert.ok(guide.includes(`[Illustrated guide](${pkg.homepage})`));
+	assert.ok(guide.includes(`[简体中文图文指南](${pkg.homepage.split("#")[0]}/blob/main/README.zh-CN.md)`));
+	for (const doc of [guide, read("CHANGELOG.md")]) {
+		assert.equal(doc.split("\n")[0], `# ${manifest.title}`);
+	}
+	const styles = read("workspace.module.css");
+	assert.ok(styles.includes(`[data-chrome-plugin-text="readme"] a[href="${pkg.homepage}"]`));
 });
