@@ -1,0 +1,128 @@
+/* Scheme resolution belongs to Pi. light-dark() also follows live system changes. */
+:root[data-refined="jade"],
+[data-refined-sample="jade"] {
+	--rr-paper: light-dark(#ffffff, #181d1c);
+	--rr-rail: light-dark(#eff5f3, #121716);
+	--rr-card: light-dark(#ffffff, #222927);
+	--rr-ink: light-dark(#182420, #e8efeb);
+	--rr-dim: light-dark(#52635d, #abbab4);
+	--rr-accent: light-dark(#296853, #94d7bc);
+	--rr-strong: light-dark(#104e3b, #b1ebd2);
+	--rr-on-accent: light-dark(#ffffff, #12251e);
+	--rr-choice: light-dark(#d9e9e3, #29463c);
+	--rr-bubble: light-dark(#e5efeb, #243c34);
+	--rr-soft: light-dark(#f5f7f6, #202624);
+}
+
+:root[data-refined="clay"],
+[data-refined-sample="clay"] {
+	--rr-paper: light-dark(#fffcf6, #211c19);
+	--rr-rail: light-dark(#f5efe6, #191512);
+	--rr-card: light-dark(#fffefa, #2f2722);
+	--rr-ink: light-dark(#32251e, #f4eae1);
+	--rr-dim: light-dark(#6e5d51, #c3b3a6);
+	--rr-accent: light-dark(#9b472a, #f8b08b);
+	--rr-strong: light-dark(#833c23, #ffd2b8);
+	--rr-on-accent: light-dark(#fffefa, #301e15);
+	--rr-choice: light-dark(#efdccc, #513426);
+	--rr-bubble: light-dark(#f5e8d9, #432f25);
+	--rr-soft: light-dark(#f8f3eb, #2b2420);
+}
+
+:root[data-refined="graphite"],
+[data-refined-sample="graphite"] {
+	--rr-paper: light-dark(#ffffff, #1b1b1e);
+	--rr-rail: light-dark(#f4f4f6, #131316);
+	--rr-card: light-dark(#ffffff, #27272b);
+	--rr-ink: light-dark(#1b1c20, #f0f0f2);
+	--rr-dim: light-dark(#5e5f66, #b8b8c0);
+	--rr-accent: light-dark(#282930, #ebebef);
+	--rr-strong: light-dark(#15161a, #ffffff);
+	--rr-on-accent: light-dark(#ffffff, #18181c);
+	--rr-choice: light-dark(#e1e2e7, #393a42);
+	--rr-bubble: light-dark(#eff0f3, #323239);
+	--rr-soft: light-dark(#f6f6f8, #232327);
+}
+
+:root[data-refined] {
+	--rr-line: color-mix(in srgb, var(--rr-ink) 11%, transparent);
+	--rr-border: color-mix(in srgb, var(--rr-ink) 20%, var(--rr-card));
+	--rr-hover: color-mix(in srgb, var(--rr-ink) 5.5%, transparent);
+	--rr-pressed: color-mix(in srgb, var(--rr-ink) 10%, transparent);
+	--rr-shade: light-dark(rgb(28 40 36 / 7%), rgb(0 0 0 / 24%));
+	--rr-ring: color-mix(in srgb, var(--rr-accent) 28%, transparent);
+	--rr-lift: 0 1px 2px var(--rr-shade), 0 4px 14px var(--rr-shade);
+	--rr-row: 2.375rem;
+	--rr-chat: 48rem;
+
+	/* Map semantic tokens at their declaration site so inherited, composite values follow them. */
+	--semantic-font-weight-ui-selected: 600;
+	--semantic-color-text-primary: var(--rr-ink);
+	--semantic-color-text-secondary: var(--rr-dim);
+	--semantic-color-text-information: var(--rr-accent);
+	--semantic-color-text-link: var(--rr-accent);
+	--semantic-color-icon-primary: var(--rr-ink);
+	--semantic-color-icon-secondary: var(--rr-dim);
+	--semantic-color-icon-information: var(--rr-accent);
+	--semantic-color-icon-link: var(--rr-accent);
+	--semantic-color-background-canvas: var(--rr-paper);
+	--semantic-color-background-surface: var(--rr-soft);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--rr-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--rr-pressed);
+	--semantic-color-background-fill-ghost-hover: var(--rr-hover);
+	--semantic-color-background-fill-ghost-active: var(--rr-pressed);
+	--semantic-color-background-fill-secondary: var(--rr-soft);
+	--semantic-color-background-fill-secondary-hover: color-mix(in srgb, var(--rr-ink) 8%, var(--rr-paper));
+	--semantic-color-background-fill-secondary-active: color-mix(in srgb, var(--rr-ink) 13%, var(--rr-paper));
+	--semantic-color-border-edge: var(--rr-line);
+	--semantic-color-border-secondary: var(--rr-line);
+	--semantic-color-focus-ring: var(--rr-accent);
+	--semantic-color-focus-halo: var(--rr-ring);
+	--semantic-dimension-radius-small: 0.5rem;
+	--semantic-dimension-radius-medium: 0.75rem;
+	--semantic-dimension-radius-default: 0.75rem;
+	--semantic-dimension-radius-large: 1.125rem;
+}
+
+/* Keep the native white-on-fill indicators readable even in a dark scheme. */
+:root[data-refined="jade"] {
+	--rr-solid: #296853;
+}
+:root[data-refined="clay"] {
+	--rr-solid: #9b472a;
+}
+:root[data-refined="graphite"] {
+	--rr-solid: #454650;
+}
+
+:root[data-refined] {
+	--semantic-color-background-fill-selected: var(--rr-solid);
+	--semantic-color-background-fill-selected-hover: color-mix(in srgb, var(--rr-solid) 90%, black);
+	--semantic-color-background-fill-selected-active: color-mix(in srgb, var(--rr-solid) 80%, black);
+	--semantic-color-background-fill-primary: var(--rr-solid);
+	--semantic-color-background-fill-primary-hover: var(--semantic-color-background-fill-selected-hover);
+	--semantic-color-background-fill-primary-active: var(--semantic-color-background-fill-selected-active);
+	--semantic-color-background-fill-primary-information: var(--rr-solid);
+	--semantic-color-background-fill-primary-information-hover: var(--semantic-color-background-fill-selected-hover);
+	--semantic-color-background-fill-primary-information-active: var(--semantic-color-background-fill-selected-active);
+	--semantic-color-background-fill-secondary-information: var(--rr-bubble);
+	--semantic-color-text-on-secondary-fill-information: var(--rr-strong);
+	--semantic-color-border-information: var(--rr-accent);
+}
+:root[data-refined-density="compact"] {
+	--rr-row: 2rem;
+}
+:root[data-refined-width="narrow"] {
+	--rr-chat: 41rem;
+}
+:root[data-refined-width="wide"] {
+	--rr-chat: 66rem;
+}
+@media (prefers-contrast: more) {
+	:root[data-refined] {
+		--rr-line: color-mix(in srgb, var(--rr-ink) 50%, transparent);
+		--rr-border: var(--rr-dim);
+		--rr-dim: var(--rr-ink);
+		--rr-ring: var(--rr-accent);
+	}
+}

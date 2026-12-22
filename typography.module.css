@@ -1,0 +1,81 @@
+/* Scale text by its role, in rem. Pi remains in charge of the root size, each
+   typeface and glyph fallback. Native device zoom scales the whole hierarchy. */
+:root[data-refined] {
+	/* A 16px root gives 13.5px text on approximately 23px lines in relaxed
+	   mode. Opening a split pane keeps the text at the same size. */
+	--rr-copy: 0.84375rem;
+	--rr-ui-size: 0.875rem;
+	--rr-secondary: 0.8125rem;
+	--rr-caption: 0.75rem;
+	--rr-code-size: 0.8125rem;
+	--rr-leading: 1.6875;
+
+	--semantic-typography-ui-primary-font-size: var(--rr-ui-size);
+	--semantic-typography-ui-label-font-size: var(--rr-ui-size);
+	--semantic-typography-ui-secondary-font-size: var(--rr-secondary);
+	--semantic-typography-ui-tertiary-font-size: var(--rr-caption);
+	--semantic-typography-ui-lead-font-size: calc(var(--rr-ui-size) + 0.125rem);
+	--semantic-typography-ui-search-dialog-input-font-size: calc(var(--rr-ui-size) + 0.125rem);
+	--semantic-typography-heading-app-6-font-size: calc(var(--rr-ui-size) + 0.125rem);
+	--semantic-typography-heading-app-5-font-size: calc(var(--rr-ui-size) + 0.3125rem);
+	--semantic-typography-heading-app-4-font-size: calc(var(--rr-ui-size) + 0.5rem);
+	--semantic-typography-prose-primary-font-size: var(--rr-copy);
+	--semantic-typography-prose-secondary-font-size: var(--rr-secondary);
+	--semantic-typography-code-secondary-font-size: var(--rr-code-size);
+}
+:root[data-refined-density="compact"] {
+	--rr-leading: 1.56;
+}
+
+/* Touch devices get a larger reading scale independent of orientation. */
+@media (pointer: coarse) {
+	:root[data-refined] {
+		--rr-copy: 0.9375rem;
+		--rr-ui-size: 0.9375rem;
+		--rr-secondary: 0.875rem;
+		--rr-caption: 0.8125rem;
+		--rr-code-size: 0.84375rem;
+	}
+}
+
+:root[data-refined] [data-transcript-user] > div:first-child,
+:root[data-refined] [data-transcript-user] p {
+	font-size: var(--rr-copy);
+	line-height: var(--rr-leading);
+}
+:root[data-refined] [data-composer-field] [data-message] {
+	font-size: var(--rr-copy);
+	line-height: 1.6;
+}
+:root[data-refined] :is([data-transcript-answer-foot], [data-transcript-user]) time,
+:root[data-refined] [data-figure-value] {
+	font-size: var(--rr-caption);
+}
+:root[data-refined] [data-transcript-markdown] h1 {
+	font-size: calc(var(--rr-copy) * 1.65);
+}
+:root[data-refined] [data-transcript-markdown] h2 {
+	font-size: calc(var(--rr-copy) * 1.5);
+}
+:root[data-refined] [data-transcript-markdown] h3 {
+	font-size: calc(var(--rr-copy) * 1.32);
+}
+:root[data-refined] [data-transcript-markdown] h4 {
+	font-size: calc(var(--rr-copy) + 0.1875rem);
+}
+:root[data-refined] [data-transcript-markdown] h5 {
+	font-size: calc(var(--rr-copy) + 0.0625rem);
+}
+:root[data-refined] [data-transcript-markdown] h6 {
+	font-size: var(--rr-copy);
+}
+:root[data-refined] :is([data-pane-title], [data-coding-chip] [role="tab"], [data-transcript-activity]) {
+	font-size: var(--rr-secondary);
+}
+@media (pointer: coarse) {
+	:root[data-refined] [data-composer-field] [data-message],
+	:root[data-refined] :is([data-me], [data-things-settings]) :is(input:not([type]), input[type="text"], textarea) {
+		/* Keep text entry at the iOS focus threshold, including at reduced zoom. */
+		font-size: max(16px, 1rem);
+	}
+}

@@ -1,0 +1,292 @@
+/* The column is shared by messages and the dock. Let Pi keep its own @container
+   breakpoints, hanging controls, virtual row measurements and viewport safe areas. */
+:root[data-refined] [data-attach-drop] {
+	--semantic-dimension-size-max-width-content-medium: var(--rr-chat);
+}
+:root[data-refined] [data-coding-start-composer] h2 {
+	color: var(--rr-ink);
+	font-size: clamp(calc(var(--rr-ui-size) * 1.5), 2.2vw, calc(var(--rr-ui-size) * 2));
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.025em;
+	margin-block-start: 0.5rem;
+}
+:root[data-refined] [data-coding-start-composer] > div:has(> h2) > svg {
+	width: 2.75rem;
+	height: 2.75rem;
+}
+:root[data-refined] [data-coding-start-places] {
+	margin-block-start: 1rem;
+}
+:root[data-refined] [data-coding-where] {
+	color: var(--rr-accent);
+	font-weight: 550;
+}
+:root[data-refined] [data-onboarding-show-around] {
+	font-size: var(--rr-secondary);
+}
+:root[data-refined] [data-composer-field] {
+	--composer-radius: 1.375rem;
+	background: var(--rr-card);
+	border-color: var(--rr-border);
+	box-shadow:
+		0 1px 3px var(--rr-shade),
+		0 5px 18px var(--rr-shade);
+	padding-block: 0.5rem;
+	gap: 0.375rem;
+}
+:root[data-refined] [data-composer-field] > div:has([data-composer-send], [data-composer-stop]) {
+	padding-inline: 0.3rem;
+}
+:root[data-refined] [data-composer-field]:focus-within {
+	border-color: color-mix(in srgb, var(--rr-accent) 70%, var(--rr-card));
+	box-shadow:
+		0 0 0 2px color-mix(in srgb, var(--rr-ring) 38%, transparent),
+		var(--rr-lift);
+}
+:root[data-refined] [data-composer-field] [data-message]:not([data-chip-armed]) {
+	caret-color: var(--rr-accent);
+}
+:root[data-refined] [data-composer-send] {
+	border-radius: 50%;
+	background: var(--rr-accent);
+	color: var(--rr-on-accent);
+}
+:root[data-refined] [data-composer-send]::before {
+	background: transparent;
+}
+:root[data-refined] [data-composer-send][data-disabled] {
+	opacity: 0.47;
+}
+:root[data-refined] [data-composer-stop] {
+	border-radius: 50%;
+	background: var(--rr-bubble);
+}
+:root[data-refined] [data-composer-attach] {
+	color: var(--rr-dim);
+	border-radius: 50%;
+}
+:root[data-refined] [data-composer-footer] {
+	color: var(--rr-dim);
+}
+:root[data-refined] [data-composer-footer] [data-providers-name] {
+	font-weight: 450;
+}
+:root[data-refined] [data-composer-footer] [data-providers-name] + span {
+	color: var(--rr-dim);
+}
+:root[data-refined] [data-coding-here="0"] {
+	border-radius: 50%;
+}
+@media (hover: hover) {
+	:root[data-refined] [data-composer-field]:not(:focus-within):hover {
+		border-color: color-mix(in srgb, var(--rr-accent) 45%, var(--rr-card));
+	}
+	:root[data-refined] [data-composer-send]:hover:not([data-disabled]) {
+		background: var(--rr-strong);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	:root[data-refined] :is([data-composer-field], [data-composer-send]) {
+		transition:
+			background-color 0.14s ease,
+			border-color 0.14s ease,
+			box-shadow 0.14s ease,
+			opacity 0.14s ease;
+	}
+}
+
+:root[data-refined] [data-transcript-scroller] > [data-selectable] {
+	padding-block-start: 1.125rem;
+}
+:root[data-refined] [data-transcript-edge] {
+	font-size: var(--rr-caption);
+	font-weight: 400;
+	color: var(--rr-dim);
+}
+:root[data-refined] [data-transcript-user] > div:first-child {
+	border-radius: 1rem;
+	background: var(--rr-soft);
+	--rr-user-inset: 0.625rem;
+	padding-block: var(--rr-user-inset);
+	padding-inline: 1rem;
+}
+:root[data-refined] [data-transcript-user="own"] > div:first-child {
+	background: var(--rr-bubble);
+}
+/* Align Pi’s status and timestamp with the last line of a message. */
+:root[data-refined] [data-transcript-user] > div:first-child > div:has(> time) {
+	inset-block-end: var(--rr-user-inset);
+}
+:root[data-refined] [data-transcript-user] time,
+:root[data-refined] [data-transcript-answer-foot] time {
+	color: var(--rr-dim);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+:root[data-refined] [data-transcript-answer-foot] {
+	--action-gap: 0.5rem;
+	padding-block-start: 0.375rem;
+}
+:root[data-refined] [data-transcript-answer-foot] [data-icon-button] {
+	--semantic-dimension-size-icon: 1.125rem;
+}
+:root[data-refined] [data-transcript-markdown] [data-text-context="prose"],
+:root[data-refined] [data-transcript-markdown] :is(p, li, blockquote) {
+	font-size: var(--rr-copy);
+	line-height: var(--rr-leading);
+}
+:root[data-refined] [data-transcript-markdown] :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	text-wrap: balance;
+	letter-spacing: -0.012em;
+	line-height: 1.38;
+	color: var(--rr-ink);
+}
+:root[data-refined] [data-transcript-markdown] :is(p, li) {
+	text-wrap: pretty;
+}
+/* Allow for WebKit's trailing space on mixed-script lines. Reserve it once,
+   even in a nested list, without clipping text or changing table widths. */
+:root[data-refined] [data-transcript-markdown] :is(p, li):not(li *, th *, td *) {
+	margin-inline-end: 0.4em;
+}
+:root[data-refined] [data-transcript-markdown] strong {
+	font-weight: 580;
+}
+:root[data-refined] [data-transcript-markdown] a {
+	color: var(--rr-accent);
+	text-underline-offset: 0.18em;
+}
+:root[data-refined] [data-transcript-markdown] li::marker {
+	color: var(--rr-dim);
+	font-variant-numeric: tabular-nums;
+}
+:root[data-refined] [data-transcript-markdown] blockquote {
+	border-inline-start: 0.1875rem solid color-mix(in srgb, var(--rr-accent) 58%, var(--rr-paper));
+	padding-inline-start: 1rem;
+	margin-block-start: 1.25rem;
+}
+:root[data-refined] [data-transcript-markdown] blockquote::before {
+	content: none;
+}
+:root[data-refined] [data-transcript-markdown] blockquote p {
+	color: color-mix(in srgb, var(--rr-dim) 64%, var(--rr-ink));
+}
+:root[data-refined] [data-transcript-markdown] [data-code-snippet][data-variant="block"] {
+	border-radius: 0.875rem;
+	background: var(--rr-soft);
+}
+:root[data-refined] [data-transcript-markdown] [data-code-snippet] pre {
+	padding-block: 0.875rem;
+}
+:root[data-refined] [data-transcript-markdown] pre code {
+	font-size: var(--rr-code-size);
+	line-height: 1.55;
+	tab-size: 4;
+}
+:root[data-refined] [data-transcript-markdown] :not(pre) > code:not([data-variant="block"]) {
+	font-size: 0.95em;
+	border-radius: 0.35rem;
+}
+/* Keep the host's column sizing and scroll viewport for wide tables. */
+:root[data-refined] [data-transcript-markdown] :is(th, td) {
+	font-size: var(--rr-secondary);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.5;
+	padding-inline: 0.75rem;
+}
+:root[data-refined] [data-transcript-markdown] th {
+	background: var(--rr-soft);
+	font-weight: 560;
+}
+:root[data-refined] [data-transcript-markdown] th:first-child {
+	border-start-start-radius: 0.625rem;
+	border-end-start-radius: 0.625rem;
+}
+:root[data-refined] [data-transcript-markdown] th:last-child {
+	border-start-end-radius: 0.625rem;
+	border-end-end-radius: 0.625rem;
+}
+@container (width < 30rem) {
+	:root[data-refined] [data-transcript-markdown] :is(th, td) {
+		padding-inline: 0.4375rem;
+	}
+}
+:root[data-refined] [data-transcript-activity] {
+	--line-reach: 0px;
+	max-inline-size: 100%;
+	padding-inline: 0.875rem;
+	background: var(--rr-soft);
+	border-radius: 0.6875rem;
+	box-shadow: inset 0 0 0 1px var(--rr-line);
+}
+:root[data-refined] [data-transcript-activity][aria-expanded="true"] {
+	background: var(--rr-bubble);
+	box-shadow: inset 0 0 0 1px var(--rr-ring);
+}
+:root[data-refined] [data-transcript-activity]::before {
+	border-radius: inherit;
+}
+:root[data-refined] [data-transcript-step] {
+	border-radius: 0.75rem;
+}
+:root[data-refined] [data-transcript-call] {
+	border-radius: 0.75rem;
+}
+:root[data-refined] [data-transcript-to-end] button {
+	border-radius: 50%;
+	box-shadow: var(--rr-lift);
+}
+:root[data-refined-density="compact"] [data-transcript-scroller] [data-row-key] {
+	padding-block: 0.3125rem;
+}
+:root[data-refined-density="compact"] [data-transcript-user] > div:first-child {
+	--rr-user-inset: 0.5rem;
+}
+:root[data-refined-density="compact"] [data-transcript-markdown] [data-code-snippet] pre {
+	padding-block: 0.5rem;
+}
+:root[data-refined-density="compact"] [data-composer-field] {
+	padding-block: 0.375rem;
+	gap: 0.25rem;
+}
+@media (width < 48rem), (height < 34rem) {
+	:root[data-refined] [data-composer-field] {
+		padding-block: 0.375rem;
+		gap: 0.25rem;
+		--composer-radius: 1.125rem;
+	}
+	:root[data-refined] [data-transcript-user] > div:first-child {
+		padding-inline: 0.875rem;
+		--rr-user-inset: 0.5rem;
+	}
+	:root[data-refined] [data-coding-start-composer] h2 {
+		font-size: calc(var(--rr-ui-size) * 1.5);
+	}
+}
+@media (forced-colors: active) {
+	:root[data-refined] :is([data-composer-send], [data-composer-field], [data-transcript-activity]) {
+		outline: 1px solid ButtonText;
+	}
+}
+:root[data-refined] [data-transcript-activity]::before {
+	inset-block: 0;
+}
+:root[data-refined] [data-transcript-activity][aria-expanded="true"]::before {
+	background: transparent;
+}
+:root[data-refined] [data-transcript-activity][data-value="done"] {
+	max-inline-size: min(100%, 18rem);
+}
+
+:root[data-refined] [data-transcript-activity][data-value="done"]::after {
+	content: "";
+	flex: none;
+	order: -1;
+	inline-size: 1rem;
+	block-size: 1rem;
+	background: currentColor;
+	-webkit-mask: url("./steps.svg") center / contain no-repeat;
+	mask: url("./steps.svg") center / contain no-repeat;
+}

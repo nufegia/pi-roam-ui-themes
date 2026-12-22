@@ -1,0 +1,307 @@
+/* Use Pi's data attributes, never build hashes or translated labels. */
+:root[data-refined] {
+	--rr-chat-glyph: url("./conversation.svg");
+}
+:root[data-refined] [data-account] {
+	color: var(--rr-ink);
+	font-size: var(--rr-secondary);
+	font-weight: 450;
+	border-radius: 0.5rem;
+}
+:root[data-refined] [data-account][data-density="compact"] > span::after {
+	content: "";
+	display: inline-block;
+	inline-size: 0.38rem;
+	block-size: 0.38rem;
+	border-inline-end: 1.5px solid currentColor;
+	border-block-end: 1.5px solid currentColor;
+	transform: translateY(-0.08rem) rotate(45deg);
+	margin-inline: 0.6rem 0.2rem;
+	vertical-align: middle;
+}
+:root[data-refined] :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+	background: var(--rr-rail);
+	border-inline-end-color: transparent;
+}
+:root[data-refined] [data-coding-splitter]:not(:hover, :focus-visible) {
+	background: transparent;
+}
+:root[data-refined] [data-coding-splitter]:hover {
+	background: var(--rr-accent);
+}
+:root[data-refined] [data-coding-rail] {
+	--rail-step: 1.75rem;
+	--rail-row-start: 0.75rem;
+	--rail-row-end: 0.625rem;
+	padding-inline: 0.75rem;
+	padding-block: 0.625rem 1.25rem;
+	gap: 1rem;
+}
+:root[data-refined] [data-coding-rail-actions] {
+	gap: 0.5rem;
+}
+:root[data-refined] [data-coding-rail-actions] > :has(> [data-coding-new]) {
+	background: var(--rr-card);
+	border: 1px solid var(--rr-line);
+	border-radius: 0.8125rem;
+	box-shadow:
+		0 1px 2px var(--rr-shade),
+		0 3px 9px color-mix(in srgb, var(--rr-shade) 60%, transparent);
+}
+:root[data-refined] [data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) {
+	color: var(--rr-ink);
+	min-block-size: var(--rr-row);
+	font-size: var(--rr-ui-size);
+	font-weight: 450;
+	padding-inline-start: 0.75rem;
+	border-radius: 0.75rem;
+}
+:root[data-refined] [data-coding-rail-actions] [data-coding-new] {
+	min-block-size: calc(var(--rr-row) + 0.125rem);
+	font-weight: 520;
+}
+:root[data-refined] [data-coding-new-more] {
+	opacity: 1;
+	color: var(--rr-dim);
+}
+:root[data-refined] [data-coding-rail] [data-coding-item] > :first-child:has(> [data-coding-row]),
+:root[data-refined] [data-coding-archive-fold] {
+	min-block-size: var(--rr-row);
+	border-radius: 0.625rem;
+}
+:root[data-refined] [data-coding-item-of="place"] + [data-coding-item-of="place"] {
+	margin-block-start: 0.625rem;
+}
+:root[data-refined] [data-coding-archive] {
+	margin-block-start: 0.875rem;
+}
+:root[data-refined] :is([data-coding-row], [data-coding-archive-fold]) {
+	font-size: var(--rr-copy);
+	font-weight: 400;
+}
+:root[data-refined] [data-coding-item-of="place"] > div > [data-coding-row] {
+	font-weight: 520;
+	color: var(--rr-ink);
+}
+:root[data-refined] [data-coding-item-of="session"] > div > [data-coding-row]:not([data-active]) {
+	color: color-mix(in srgb, var(--rr-ink) 62%, var(--rr-dim));
+}
+:root[data-refined] [data-pane-tab="transcript"] [data-pane-title]::before {
+	content: "";
+	flex: none;
+	display: inline-block;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	background: currentColor;
+	-webkit-mask: var(--rr-chat-glyph) center / contain no-repeat;
+	mask: var(--rr-chat-glyph) center / contain no-repeat;
+}
+:root[data-refined] [data-coding-item] > div:has(> [data-coding-row][data-active]) {
+	background: var(--rr-choice);
+	color: var(--rr-strong);
+}
+:root[data-refined] [data-coding-item] > div > [data-coding-row][data-active] {
+	color: var(--rr-strong);
+	font-weight: 550;
+}
+:root[data-refined] [data-coding-session-time] {
+	color: var(--rr-dim);
+	font-size: var(--rr-caption);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+:root[data-refined] [data-coding-rail-foot] {
+	color: var(--rr-dim);
+	border-color: var(--rr-line);
+}
+:root[data-refined] [data-coding-rail-foot] button:not([aria-pressed="true"]) {
+	color: var(--rr-dim);
+}
+@media (hover: hover) {
+	:root[data-refined] [data-coding-rail-actions] > :has(> [data-coding-new]):hover {
+		box-shadow: var(--rr-lift);
+	}
+	:root[data-refined] [data-coding-rail-foot] button:hover {
+		color: var(--rr-ink);
+	}
+}
+@media (width < 48rem), (pointer: coarse) {
+	:root[data-refined] [data-coding-rail] {
+		--rr-row: 2.625rem;
+	}
+}
+@media (width < 28rem) {
+	:root[data-refined] [data-coding-rail] {
+		padding-inline: 0.5rem;
+	}
+	:root[data-refined] [data-account][data-density="compact"] > span::after {
+		display: none;
+	}
+}
+
+/* Pane controls keep Pi's measured band, drag regions and clearances. */
+:root[data-refined] [data-pane-tabs] {
+	background: var(--rr-paper);
+	--tab-edge: transparent;
+}
+:root[data-refined] [data-pane-tabs]::after {
+	border-color: transparent;
+}
+:root[data-refined] [data-pane-tabs] [role="tablist"] {
+	padding-inline: 0.625rem 0.25rem;
+	gap: 0.25rem;
+}
+:root[data-refined] [data-pane-tab] {
+	background: transparent;
+}
+:root[data-refined] [data-pane-tab]::before {
+	border: 0;
+	inset: 0.125rem 0 0.25rem;
+	border-radius: 0.5625rem;
+	z-index: -1;
+}
+:root[data-refined] [data-pane-tab][data-active]::before {
+	background: var(--rr-soft);
+}
+:root[data-refined] [data-pane-tabs][data-focused] [data-pane-tab][data-active]::before {
+	background: var(--rr-bubble);
+}
+:root[data-refined] [data-pane-tabs][data-focused] [data-pane-tab][data-active] {
+	color: var(--rr-strong);
+}
+:root[data-refined] [data-pane-tab][data-active] [data-pane-title] {
+	font-weight: 550;
+}
+:root[data-refined] [data-pane-tab="transcript"] [data-pane-title]::before {
+	vertical-align: -0.21rem;
+	margin-inline-end: 0.5rem;
+}
+:root[data-refined] [data-coding-add] {
+	border-radius: 0.5rem;
+	box-shadow: inset 0 0 0 1px var(--rr-line);
+}
+@media (hover: hover) {
+	:root[data-refined] [data-pane-tab]:not([data-active]):hover::before {
+		background: var(--rr-hover);
+	}
+}
+
+/* Divided settings lists have full-width rules. Only the leading row fills
+   that space. Trailing actions and switches keep their own corners. */
+:root[data-refined]
+	:where(
+		[data-things-settings],
+		[data-me-shown=""],
+		[data-preferences],
+		[data-me-profile],
+		[data-sign-ins],
+		[data-chrome-plugins],
+		[data-chrome-plugin-view],
+		[data-chrome-policy]
+	)
+	ul:not([role])
+	> li
+	> :is(button, a):first-child:not([data-icon-button]) {
+	border-radius: 0;
+}
+
+/* The native account sheet, command palette, and popup menus. */
+:root[data-refined] [data-me="modal"] {
+	border-radius: 1.25rem;
+	box-shadow:
+		0 14px 55px var(--rr-shade),
+		var(--rr-lift);
+}
+:root[data-refined] [data-me="modal"] > :first-child:has([data-me-section]) {
+	background: var(--rr-rail);
+}
+:root[data-refined] [data-me-section][data-active] {
+	color: var(--rr-strong);
+	background: var(--rr-choice);
+}
+:root[data-refined] [role="menu"] {
+	border-radius: 0.875rem;
+}
+:root[data-refined] [role="menuitem"] {
+	border-radius: 0.5rem;
+}
+:root[data-refined] [role="dialog"]:has(> search) {
+	border-radius: 1.1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+	:root[data-refined] :is([data-coding-item] > div:first-child, [data-coding-rail-actions] > div:first-child) {
+		transition:
+			background-color 120ms ease,
+			box-shadow 120ms ease;
+	}
+}
+
+/* The touch strip and its horizontally scrolling view tabs share desktop selection colors. */
+:root[data-refined] [data-coding-strip] {
+	background: var(--rr-paper);
+	padding-inline: 0.5rem;
+	gap: 0.375rem;
+	--edge: transparent;
+}
+:root[data-refined] [data-coding-chip]::before {
+	border: none;
+}
+:root[data-refined] [data-coding-chip][data-active] {
+	color: var(--rr-strong);
+	background: transparent;
+	font-weight: 550;
+}
+:root[data-refined] [data-coding-chip][data-active]::before {
+	inset: 0.1875rem 0;
+	border-radius: 0.5625rem;
+	background: var(--rr-bubble);
+	z-index: -1;
+}
+:root[data-refined] [data-coding-chip][data-active] [role="tab"] {
+	font-weight: 550;
+}
+:root[data-refined] [data-command-menu] [role="option"][data-highlighted] {
+	background: var(--rr-bubble);
+	color: var(--rr-strong);
+}
+:root[data-refined] [data-command-menu] [role="option"] {
+	border-radius: 0.625rem;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+	:root[data-refined] :is([data-coding-chip], [data-pane-tab])[data-active]::before {
+		border: 2px solid Highlight;
+	}
+	:root[data-refined] [data-coding-item] > div:has(> [data-coding-row][data-active]) {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+
+/* Keep the pixel glyph and all of Home's onboarding states under the host's control. */
+:root[data-refined] [data-home-welcome] [data-person-initial],
+:root[data-refined] [data-account] [data-person-initial] {
+	color: var(--rr-strong);
+	background: var(--rr-choice);
+	font-weight: 550;
+}
+:root[data-refined] [data-home-welcome] h1 {
+	font-weight: 580;
+	letter-spacing: -0.02em;
+}
+:root[data-refined] [data-home-back] [data-app-tile] {
+	background: var(--rr-card);
+	border-color: var(--rr-line);
+	box-shadow: 0 2px 5px var(--rr-shade);
+	border-radius: 1rem;
+}
+:root[data-refined] [data-home-back] [data-app-tile="coding"] {
+	background: var(--rr-rail);
+	color: var(--rr-strong);
+}
+:root[data-refined] [data-home-back] [data-app-tile]:is(:hover, :focus-visible) {
+	border-color: var(--rr-accent);
+	box-shadow: var(--rr-lift);
+}
+:root[data-refined] [data-home-back] [data-act-panel] :is([data-home-add-provider], [data-home-defaults-row]) {
+	border-radius: 0.625rem;
+}
