@@ -13,7 +13,7 @@ npm run test:install
 ```
 
 - `npm run check` runs TypeScript, Biome, Pi’s plugin checker and the automated tests. The tests cover ID and version consistency, preference compatibility, title translations, option labels, palette contrast, native fonts and documentation links.
-- `npm run test:install` uses a temporary Pi with its own directory and port. It exercises installation, switching, removal and reinstallation. It stops the test Pi before deleting the temporary files.
+- `npm run test:install` uses a temporary Pi with its own directory and port. It covers installation, switching, removal and reinstallation. A disposable Git repository verifies that Pi ignores new commits on main, offers an update when stable advances and waits for confirmation. It stops the test Pi before deleting the temporary files.
 - The workflow runs the first two commands on Linux, macOS and Windows. The installation test runs on Linux and macOS.
 
 For an interactive preview, copy the tracked files into a separate directory outside the checkout. The development installation contains Pi’s own plugins under `node_modules`. Pi can refuse a source containing the running host’s plugin directory.
@@ -39,3 +39,12 @@ For an interactive preview, copy the tracked files into a separate directory out
 5. Remove names, paths, sign-in links and conversation history from screenshots and logs. Include the Pi version, operating system and reproduction steps in bug reports.
 
 Keep the illustrated [English](.github/README.md) and [Simplified Chinese](README.zh-CN.md) guides in sync. Pi displays the root [README](README.md) in the plugin manager. Use simple text and lists there so it stays readable without images or HTML. The project uses the [MIT license](LICENSE).
+
+## Publish a stable update
+
+Pi compares Git commits. The `stable` branch should point directly to the latest published release tag. Keep development, documentation-only changes and prereleases on `main`. Reserve `stable` for the branch so Git can resolve `@stable` unambiguously.
+
+1. Update the version in `plugin.json`, `package.json`, the lockfile and the pinned examples in the illustrated guides. Check the changelog and run the tests above.
+2. Tag the tested commit on `main` as `vX.Y.Z`. After its checks pass, publish the GitHub Release with the ZIP and checksums. Mark it as latest.
+3. From a full checkout with the upstream repository as `origin`, run `npm run release:stable` with Git and the GitHub CLI signed in. This maintainer command checks the release tag against the plugin manifest, fast-forwards the branch to that commit and verifies the remote. It is safe to repeat.
+4. In a test Pi following `@stable`, choose **Plugins → Check now**. Confirm that the update can be installed, the theme preferences survive and a second check shows **Up to date**.

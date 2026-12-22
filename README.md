@@ -17,14 +17,18 @@ The owner starts with Jade. Other people on the same Pi start with Original. Eac
 
 ## Install
 
-As a Pi owner, open Plugins in the command menu and choose Add plugin. Paste `https://github.com/nufegia/pi-roam-ui-themes.git@v0.3.2` or enter the full path to the folder containing `plugin.json` on the machine running Pi. Choose Look up and review the source, version and access notice before choosing Install. Keep a local folder in place.
+As a Pi owner, choose Plugins → Add plugin. Paste this source to follow stable releases.
+
+    https://github.com/nufegia/pi-roam-ui-themes.git@stable
+
+Choose Look up, review the source and access notice, then choose Install. Open Source to confirm that Updates says “follows its source”.
 
 ## Update or remove
 
-- For Git installations, omit the version suffix to follow the repository. Choose Check now in Plugins to see updates. If you pinned a version, remove the source and add the new version’s URL.
-- For local installations, replace the files in the same folder and restart that Pi.
-- To switch off themes for everyone, use the switch in Plugins. To remove the source, open this plugin’s Source section, choose Remove and confirm. Saved preferences remain available.
-- If you used Roam Refined, keep just one source for `refined.appearance`. Remove the old source before changing installation methods.
+- Choose Plugins → Check now or enable Check automatically. When an update is available, use the update button under Source. Check again reloads local files.
+- Already pinned to a version? Remove the source once, then add the stable URL above. Pi keeps your preferences. Keep only one source for refined.appearance, including older Roam Refined installations.
+- To stay on one release, use its tag instead of @stable. For a local installation, add the folder containing plugin.json, keep it in place and replace its files manually before restarting Pi.
+- Turn off the plugin in Plugins to disable it for everyone. To uninstall it, choose Source → Remove and confirm.
 
 ## Access and compatibility
 

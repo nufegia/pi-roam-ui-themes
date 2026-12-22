@@ -21,7 +21,8 @@
 		"lint": "biome check --error-on-warnings .",
 		"check:plugin": "pi-roam plugin check .",
 		"test": "node --test test/contracts.test.ts test/appearance.test.ts",
-		"test:install": "node --test test/install.test.ts"
+		"test:install": "node --test test/install.test.ts",
+		"release:stable": "node scripts/promote-stable.mjs"
 	},
 	"description": "Choose from three light and dark themes for Pi Roam, with refined typography, adjustable spacing, and flexible chat widths.",
 	"license": "MIT",

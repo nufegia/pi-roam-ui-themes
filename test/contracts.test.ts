@@ -98,6 +98,16 @@ test("the in-app guide works without HTML or embedded images", () => {
 	assert.doesNotMatch(read("README.md"), /<\/?[a-z][^>]*>|!\[|\*\*/i);
 });
 
+test("all guides offer the stable branch first", () => {
+	const url = pkg.repository.url.slice(4);
+	for (const file of ["README.md", ".github/README.md", "README.zh-CN.md"]) {
+		const first = read(file)
+			.split("\n")
+			.find((line) => line.includes(url));
+		assert.equal(first?.trim(), `${url}@stable`, file);
+	}
+});
+
 test("each illustrated guide uses its own title, cover and current installation link", () => {
 	const guides = [
 		["en", ".github/README.md", "../docs/assets/cover.jpg"],
