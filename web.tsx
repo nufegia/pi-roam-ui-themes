@@ -11,6 +11,7 @@ import { ThemeIcon } from "./theme-icon.tsx";
 import "./palette.module.css";
 import "./typography.module.css";
 import "./workspace.module.css";
+import "./home.module.css";
 import "./conversation.module.css";
 
 const section = "roam-refined";

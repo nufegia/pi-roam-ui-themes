@@ -1,5 +1,9 @@
 # UI Themes for Pi Roam
 
+## [0.4.0] · 2026-12-25
+
+- Make Coding the primary action on Home and keep the tour within reach as a compact shortcut. Show Models and Radius side by side when space allows, keeping Pi’s native drawers on phones.
+
 ## [0.3.2] · 2026-12-22
 
 - Add a palette card icon to the account menu and command search. The plugin manager uses Pi’s Layers icon.

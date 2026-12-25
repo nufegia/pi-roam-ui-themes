@@ -284,28 +284,6 @@
 	background: var(--rr-choice);
 	font-weight: 550;
 }
-:root[data-refined] [data-home-welcome] h1 {
-	font-weight: 580;
-	letter-spacing: -0.02em;
-}
-:root[data-refined] [data-home-back] [data-app-tile] {
-	background: var(--rr-card);
-	border-color: var(--rr-line);
-	box-shadow: 0 2px 5px var(--rr-shade);
-	border-radius: 1rem;
-}
-:root[data-refined] [data-home-back] [data-app-tile="coding"] {
-	background: var(--rr-rail);
-	color: var(--rr-strong);
-}
-:root[data-refined] [data-home-back] [data-app-tile]:is(:hover, :focus-visible) {
-	border-color: var(--rr-accent);
-	box-shadow: var(--rr-lift);
-}
-:root[data-refined] [data-home-back] [data-act-panel] :is([data-home-add-provider], [data-home-defaults-row]) {
-	border-radius: 0.625rem;
-}
-
 /* Pi supplies the localized name above our two English Markdown files. The
    source ID varies by installation, so identify this page by its guide link. */
 :root

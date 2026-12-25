@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128">
+  <defs>
+    <pattern id="pixels" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8"/>
+    </pattern>
+  </defs>
+  <g fill="url(#pixels)">
+    <path opacity=".36" d="M0 130 150 60 200 80 310 10 460 100V130Z"/>
+    <path opacity=".55" d="M70 130 200 50 300 110 390 60 460 90V130Z"/>
+    <path d="M160 130 260 80 320 110 460 40V130Z"/>
+  </g>
+</svg>

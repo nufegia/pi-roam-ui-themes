@@ -59,3 +59,14 @@ test("styles keep Pi’s typefaces and load only local assets", () => {
 		}
 	}
 });
+
+test("Home layout leaves onboarding and Original untouched", () => {
+	const css = read("home.module.css");
+	assert.ok(read("web.tsx").includes('import "./home.module.css"'));
+	const selectors = css.match(/^[ \t]*[^@\s][^{}\n]*\{/gm) ?? [];
+	assert.ok(selectors.length > 0);
+	for (const selector of selectors) {
+		assert.ok(selector.trim().startsWith(":root[data-refined] [data-home-back]"), selector);
+	}
+	assert.ok(css.includes('[data-act="models"][data-act-panel]:has(> [data-home-radius])'));
+});

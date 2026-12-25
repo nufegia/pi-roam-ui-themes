@@ -25,7 +25,7 @@ Sign in as a **Pi owner**. Open the command menu, search for **Plugins**, then c
 
 **Already installed?** If **Updates** says **pinned**, remove the old source once, then add the URL above. Pi keeps your preferences. With `@stable`, **Updates** shows **follows its source**. Only published stable releases go to this branch.
 
-To pin a specific version, use `https://github.com/nufegia/pi-roam-ui-themes.git@v0.3.2`. For a local installation, [download the ZIP](https://github.com/nufegia/pi-roam-ui-themes/releases/download/v0.3.2/pi-roam-ui-themes-0.3.2.zip) and extract it on the machine running Pi. Enter the path to the folder containing `plugin.json`, such as `~/Themes/pi-roam-ui-themes`. Keep the folder in place.
+To pin a specific version, use `https://github.com/nufegia/pi-roam-ui-themes.git@v0.4.0`. For a local installation, [download the ZIP](https://github.com/nufegia/pi-roam-ui-themes/releases/download/v0.4.0/pi-roam-ui-themes-0.4.0.zip) and extract it on the machine running Pi. Enter the path to the folder containing `plugin.json`, such as `~/Themes/pi-roam-ui-themes`. Keep the folder in place.
 
 <details>
 <summary>Watch the local installation and palette change · 20 seconds</summary>

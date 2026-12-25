@@ -6,6 +6,8 @@ Choose Jade, Clay or Graphite in light or dark mode. Give the conversation more 
 
 ## Get started
 
+On Home, select Coding to get to work. The tour stays available as a small shortcut. Models and Radius sit side by side on wide screens.
+
 Open your account and choose UI themes. You can also search for Customize UI themes in the command menu. The palette previews follow your spacing and chat width choices.
 
 - Jade pairs a cool sidebar with a green accent.
