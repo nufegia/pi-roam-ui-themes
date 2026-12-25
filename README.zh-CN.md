@@ -25,7 +25,7 @@
 
 **已经安装过？** 如果插件详情中的「更新方式」显示「已固定」，先移除旧来源，再用上面的地址安装一次。Pi 会保留你的主题偏好。切换成功后，「更新方式」会显示「跟随其来源」。`@stable` 只提供已发布的稳定版。
 
-若要固定在某个版本，可使用 `https://github.com/nufegia/pi-roam-ui-themes.git@v0.4.0`。也可以[下载 ZIP](https://github.com/nufegia/pi-roam-ui-themes/releases/download/v0.4.0/pi-roam-ui-themes-0.4.0.zip)，解压到运行 Pi 的机器上，在「来源」中填入包含 `plugin.json` 的文件夹路径，例如 `~/Themes/pi-roam-ui-themes`。本地安装后请保留这个文件夹。
+若要固定在某个版本，可使用 `https://github.com/nufegia/pi-roam-ui-themes.git@v0.4.1`。也可以[下载 ZIP](https://github.com/nufegia/pi-roam-ui-themes/releases/download/v0.4.1/pi-roam-ui-themes-0.4.1.zip)，解压到运行 Pi 的机器上，在「来源」中填入包含 `plugin.json` 的文件夹路径，例如 `~/Themes/pi-roam-ui-themes`。本地安装后请保留这个文件夹。
 
 <details>
 <summary>观看本地安装和切换配色演示 · 约 20 秒</summary>

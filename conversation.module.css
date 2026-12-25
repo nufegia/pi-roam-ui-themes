@@ -22,8 +22,12 @@
 	color: var(--rr-accent);
 	font-weight: 550;
 }
-:root[data-refined] [data-onboarding-show-around] {
-	font-size: var(--rr-secondary);
+/* The tour remains available on Home. Collapse its row only when no other part renders a control. */
+:root[data-refined] [data-coding-start-composer] [data-composer-below] [data-onboarding-show-around="coding"],
+:root[data-refined]
+	[data-coding-start-composer]
+	[data-composer-below]:not(:has(> * > :not([data-onboarding-show-around="coding"]))) {
+	display: none;
 }
 :root[data-refined] [data-composer-field] {
 	--composer-radius: 1.375rem;

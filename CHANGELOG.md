@@ -1,5 +1,9 @@
 # UI Themes for Pi Roam
 
+## [0.4.1] · 2026-12-25
+
+- Hide “Show me around” below the new Coding composer in Jade, Clay and Graphite. Keep the Home shortcut, other plugins’ controls and Pi’s Original layout intact.
+
 ## [0.4.0] · 2026-12-25
 
 - Make Coding the primary action on Home and keep the tour within reach as a compact shortcut. Show Models and Radius side by side when space allows, keeping Pi’s native drawers on phones.
