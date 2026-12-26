@@ -72,6 +72,23 @@
 :root[data-refined] [data-coding-item-of="place"] + [data-coding-item-of="place"] {
 	margin-block-start: 0.625rem;
 }
+/* Adjacent rows keep a gap so their fills never touch. */
+:root[data-refined] [data-coding-item-of="session"] + [data-coding-item-of="session"] {
+	margin-block-start: 0.1875rem;
+}
+/* Access marks (a bolt, a lock or a group) stand on their own, not squeezed into one small box. */
+:root[data-refined] [data-coding-access] {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.125rem;
+	inline-size: auto;
+	block-size: auto;
+}
+:root[data-refined] [data-coding-access] > svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
 :root[data-refined] [data-coding-archive] {
 	margin-block-start: 0.875rem;
 }
